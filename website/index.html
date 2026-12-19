@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Heartverse — a cozy pixel-art farming game with two-player co-op and Farmer Oliver, a local AI neighbour who remembers you.">
+  <title>Heartverse — A Cozy AI Farming Adventure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/img/farm-gameplay.png" type="image/png">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Heartverse — back to top">
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <span class="brand-name">Heartverse</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="sr-only">Open navigation menu</span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="Page sections">
+        <a href="#features">Features</a>
+        <a href="#gameplay">Gameplay</a>
+        <a href="#ai">AI &amp; Oliver</a>
+        <a href="#challenges">Challenges</a>
+        <a href="#team">Team</a>
+        <a class="nav-cta" href="#download">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ======================= HERO ======================= -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">A cozy farming adventure · Godot 4 · 1–2 players</p>
+          <h1 id="hero-title">Heartverse</h1>
+          <p class="tagline">Grow a farm, charm a valley — and chat with a farmer who actually remembers you.</p>
+          <p class="hero-text">
+            Till, plant, water and harvest your way through four golden-hour seasons.
+            Raise hens, craft hearty food, upgrade your tools, and share the farm with a
+            friend in two-player co-op. And whenever you need a hand, Farmer Oliver is
+            nearby — ready for a real conversation about your actual farm.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#download">Get the game</a>
+            <a class="btn btn-ghost" href="#gameplay">Watch gameplay</a>
+          </div>
+          <ul class="hero-facts" aria-label="Game facts">
+            <li><strong>4</strong> seasons · 28 days each</li>
+            <li><strong>2-player</strong> co-op farm</li>
+            <li><strong>Local AI</strong> neighbour, fully offline</li>
+          </ul>
+        </div>
+        <figure class="hero-art">
+          <img src="assets/img/farm-gameplay.png" width="1280" height="720"
+               alt="Heartverse gameplay: the farmhouse, fenced crop fields, chicken coop and the player meeting Farmer Oliver on the stone path.">
+          <figcaption>
+            <span class="caption-chip">
+              <img src="assets/img/oliver-indicator.png" width="1280" height="720" alt="" aria-hidden="true">
+              Oliver is ready to talk — look for his speech bubble.
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ======================= FEATURES ======================= -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Real systems, really implemented</p>
+          <h2 id="features-title">Everything on the farm works</h2>
+          <p class="section-intro">No mock-ups: this is the shipping loop — soil, seasons, hens, crafting, quests and a friend across the fields.</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card reveal">
+            <img src="assets/img/farm-gameplay.png" width="1280" height="720" loading="lazy" alt="Fenced crop fields and the farmhouse at sunrise on Day 1.">
+            <div class="card-body">
+              <h3>Grow through four seasons</h3>
+              <p>Till, plant, water and harvest carrots, turnips, cabbage, pumpkin, tomato and wheat — plus fruit trees. Weather rolls in daily (Sunny, Cloudy, Rain, Storm); rain waters your fields for you, and every season lasts 28 days.</p>
+              <p class="card-detail"><strong>Quality matters:</strong> compost-fertilised soil floors crops at Silver, and fertilising before planting plus a first watering can earn Gold — neglect a crop and its quality slips.</p>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <img src="assets/img/crafting-upgrades.png" width="1280" height="720" loading="lazy" alt="Crafting menu showing recipes and the Hoe to Copper Hoe tool upgrade.">
+            <div class="card-body">
+              <h3>Craft &amp; upgrade your tools</h3>
+              <p>Six workbench recipes — Compost, Fodder Bundle, Omelette, Pumpkin Pie, Preserved Tomatoes and Vegetable Stew — turn harvests into better food and farm supplies.</p>
+              <p class="card-detail">Your hoe and watering can upgrade Copper (60g) then Steel (150g), so the daily routine gets quicker as the farm grows.</p>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <img src="assets/img/chickens.png" width="360" height="320" loading="lazy" alt="Chickens pecking around the coop and hay bales.">
+            <div class="card-body">
+              <h3>Chickens &amp; farm life</h3>
+              <p>Your hens have names. Pet each one during the day and she'll lay an egg by dawn — collect eggs for omelettes, selling, or a well-earned breakfast.</p>
+              <p class="card-detail">Farming takes energy: eat from your harvest, drink at the well, then sleep (N) for the day summary and a fresh start.</p>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <img src="assets/img/main-menu.png" width="1280" height="720" loading="lazy" alt="Main menu with Continue, New Game, Settings, Multiplayer and Quit, with saved games listed below.">
+            <div class="card-body">
+              <h3>Two-player co-op</h3>
+              <p>Host a farm and invite a friend: one shared farm, crops, clock and wallet. The host stays authoritative — planting, buying, crafting and even dialogue are validated through it, so you always see the same valley.</p>
+              <p class="card-detail">Co-op farms save to their own slots and can be continued later, host included.</p>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <img src="assets/img/oliver-dialogue.png" width="1280" height="720" loading="lazy" alt="Dialogue panel with Farmer Oliver greeting the player and a message input box.">
+            <div class="card-body">
+              <h3>Meet Farmer Oliver, your AI neighbour</h3>
+              <p>Oliver ambles around the farm on a daily schedule and talks using real facts from your game — the day, season, weather, your inventory and objectives. He only says what he can know, and says so kindly when he isn't sure.</p>
+              <p class="card-detail">Look for his overhead speech bubble: static dots mean he's free to talk, bouncing dots mean he's thinking up a reply.</p>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <img src="assets/img/quest-log.png" width="1280" height="720" loading="lazy" alt="Quest log listing five objectives with progress counters.">
+            <div class="card-body">
+              <h3>Quests &amp; a daily rhythm</h3>
+              <p>Five gentle objectives — harvest 5 crops, sell 10 items, craft 2, earn 100g, collect 3 eggs — pay out as you learn the ropes, with a live objective tracker in the HUD.</p>
+              <p class="card-detail">Buy seeds at the shop, sell your best silver and gold produce, and end each day with a harvest-and-earnings summary.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= GAMEPLAY VIDEO ======================= -->
+    <section class="section section-alt" id="gameplay" aria-labelledby="gameplay-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Watch it played</p>
+          <h2 id="gameplay-title">Gameplay demonstration</h2>
+          <p class="section-intro">A genuine 6-minute playthrough recorded from the game: menu, Oliver conversation, planting, multiplayer and Day 3 growth.</p>
+        </div>
+
+        <div class="video-layout reveal">
+          <figure class="video-card" id="videoCard">
+            <img src="assets/img/video-poster.jpg" width="960" height="540"
+                 alt="Frame from the gameplay recording: Day 2 on the farm with young crops planted in the field.">
+            <span class="video-badge">6:06 gameplay recording</span>
+            <button class="video-play" id="videoPlay" type="button" aria-describedby="videoStatus">
+              <span class="play-icon" aria-hidden="true">▶</span>
+              <span>Play gameplay demo</span>
+            </button>
+            <p class="video-status" id="videoStatus">Hosted streaming is being prepared for final submission — the full recording is preserved by the team. Chapters:</p>
+          </figure>
+          <ol class="chapter-list">
+            <li><span>Opening</span> Main menu &amp; saved games</li>
+            <li><span>~1:30</span> Talking with Oliver — type a question, get a contextual reply</li>
+            <li><span>~3:00</span> Planting &amp; watering on Day 2</li>
+            <li><span>~4:30</span> Multiplayer — host or join a friend's farm</li>
+            <li><span>~5:30</span> Day 3 — grown crops, selling at the shop, the well</li>
+          </ol>
+        </div>
+        <p class="fine-print">The recording predates the overhead speech indicator, so Oliver's bubble doesn't appear in this footage — see the AI section for current-build stills, and a short indicator clip will be recorded for the final page.</p>
+      </div>
+    </section>
+
+    <!-- ======================= SCREENSHOTS ======================= -->
+    <section class="section" id="screenshots" aria-labelledby="screenshots-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Captured from the current build</p>
+          <h2 id="screenshots-title">Golden-hour moments</h2>
+        </div>
+        <div class="gallery">
+          <figure class="reveal"><img src="assets/img/oliver-indicator.png" width="1280" height="720" loading="lazy" alt="Speech bubble with three dots above Farmer Oliver while the player stands beside him."><figcaption>Oliver is available to talk</figcaption></figure>
+          <figure class="reveal"><img src="assets/img/inventory.png" width="1280" height="720" loading="lazy" alt="Inventory screen with tools and seeds in a grid and item details below."><figcaption>Inventory &amp; item details</figcaption></figure>
+          <figure class="reveal"><img src="assets/img/shop.png" width="1280" height="720" loading="lazy" alt="Shop screen with buy and sell columns, quantities and prices."><figcaption>Buy seeds, sell produce</figcaption></figure>
+          <figure class="reveal"><img src="assets/img/crafting.png" width="1280" height="720" loading="lazy" alt="Crafting menu listing recipes with ingredient counts."><figcaption>Crafting at the workbench</figcaption></figure>
+          <figure class="reveal"><img src="assets/img/day-summary.png" width="1280" height="720" loading="lazy" alt="Day summary screen showing crops harvested and money earned."><figcaption>The end-of-day summary</figcaption></figure>
+          <figure class="reveal"><img src="assets/img/settings.png" width="1280" height="720" loading="lazy" alt="Settings screen with display mode, audio sliders and accessibility options."><figcaption>Display, audio &amp; accessibility</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= AI ======================= -->
+    <section class="section section-alt" id="ai" aria-labelledby="ai-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Under the hat</p>
+          <h2 id="ai-title">An AI neighbour, running on your machine</h2>
+          <p class="section-intro">Farmer Oliver is powered by a real local language model — no cloud, no API keys, no subscription. Here's exactly how, and what it can and can't do.</p>
+        </div>
+
+        <div class="ai-grid">
+          <div class="ai-copy reveal">
+            <h3>How Oliver works</h3>
+            <ul class="check-list">
+              <li><strong>Local inference via NobodyWho.</strong> Oliver runs through the NobodyWho GDExtension inside Godot, using the Qwen3 0.6B Instruct GGUF model (Q4_K_M). It runs entirely on your computer.</li>
+              <li><strong>Downloaded once, then offline.</strong> The ~484 MB model file is fetched on first conversation and cached locally. It is <em>not</em> bundled with the game downloads, and there is no hosted AI service behind the game.</li>
+              <li><strong>Grounded in your farm.</strong> Replies are built from supplied game facts — day, season, weather, your crops, inventory, shop and objectives — and Oliver is prompted to say he's unsure rather than invent prices, items or events.</li>
+              <li><strong>He remembers you.</strong> Per-save relationship memory tracks when you first met, how often you've talked, when you last spoke and your recent topics — woven sparingly into conversation.</li>
+              <li><strong>Co-op stays simple.</strong> Only the host runs the model; a joining player's dialogue is routed to the host, so friends never need the model installed.</li>
+              <li><strong>Always playable.</strong> While the model loads — or if it's unavailable or times out — Oliver answers from a hand-written canned responder, so a conversation never breaks.</li>
+            </ul>
+            <p class="ai-why">Why AI at all? Because a farming game is a place, and places feel alive when someone in them can actually talk with you about <em>your</em> farm today — not recite fixed lines.</p>
+          </div>
+
+          <div class="ai-demo reveal">
+            <h3>See Oliver thinking</h3>
+            <figure>
+              <img src="assets/img/oliver-generating.png" width="1280" height="720" loading="lazy" alt="Oliver's speech bubble with bouncing dots above his head while a reply is generated.">
+              <figcaption>Bouncing dots = Oliver is generating a response.</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/img/oliver-dialogue.png" width="1280" height="720" loading="lazy" alt="Full dialogue panel with Oliver's greeting and the player's reply input.">
+              <figcaption>The conversation itself lives in the dialogue panel.</figcaption>
+            </figure>
+            <p class="fine-print">The 6-minute demo (Gameplay section) shows a live Oliver conversation around the 1:30 mark. Because it was recorded before the overhead indicator existed, a short new clip — approach, bubble appears, ask, dots bounce, reply arrives — is on the recording list for final submission.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= CHALLENGES ======================= -->
+    <section class="section" id="challenges" aria-labelledby="challenges-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">What we had to solve</p>
+          <h2 id="challenges-title">Challenges &amp; solutions</h2>
+          <p class="section-intro">The hard problems were mostly invisible — which is exactly how they should stay.</p>
+        </div>
+        <div class="challenge-list">
+          <article class="challenge reveal">
+            <h3>Two players, one farm, no cheating the simulation</h3>
+            <p><strong>Challenge:</strong> In co-op, crops, time, hens and money must match on both screens — yet the joining player can't run the simulation.</p>
+            <p><strong>Solution:</strong> The host is authoritative for farming, animals, economy and dialogue. Clients send validated requests (buy, craft, pet, talk) over RPC and mirror replicated state; starting tools are guaranteed on join. An automated two-process playthrough (host and client) verifies the whole loop end to end.</p>
+          </article>
+          <article class="challenge reveal">
+            <h3>Saves that survive co-op, updates and mistakes</h3>
+            <p><strong>Challenge:</strong> Single-player and multiplayer farms need different rules, menus need previews without loading a game, and a damaged file shouldn't crash the menu.</p>
+            <p><strong>Solution:</strong> Versioned save envelopes per mode, a small metadata sidecar for instant slot previews (day, money, timestamp), corrupt-slot detection with a clear delete path, and the legacy save kept intact alongside three slots.</p>
+          </article>
+          <article class="challenge reveal">
+            <h3>A local LLM that never blocks play</h3>
+            <p><strong>Challenge:</strong> A 0.6B model is far too large to ship in a student game download, loads slowly, and mustn't stall a conversation — or require the joining co-op player to install it.</p>
+            <p><strong>Solution:</strong> Lazy download-once caching with watchdog timeouts and retry cooldowns; a deterministic canned responder covers every loading/failure path; in co-op only the host generates replies. Oliver is always talkable, model or not.</p>
+          </article>
+          <article class="challenge reveal">
+            <h3>Godot import churn breaking builds</h3>
+            <p><strong>Challenge:</strong> Editor-generated UID/import changes kept rewriting each other, risking ever-growing diffs and flaky launches.</p>
+            <p><strong>Solution:</strong> Pinned editor workflow plus an automated headless-editor check that fails loudly if assets reimport on relaunch — verified at zero steps before submission.</p>
+          </article>
+          <article class="challenge reveal">
+            <h3>Interlocking systems, one screen at a time</h3>
+            <p><strong>Challenge:</strong> Inventory, shop, crafting, quests, dialogue, pause and day-end all compete for input, focus and the player character — bugs hide in moments like "open the shop while talking to Oliver".</p>
+            <p><strong>Solution:</strong> Strict modal exclusivity and a single input-ownership model, covered by headless automated suites that drive the real input dispatch paths (110-check single-player suite, save suite, and the two-process multiplayer playthrough) before changes merge.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= TEAM ======================= -->
+    <section class="section section-alt" id="team" aria-labelledby="team-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Group 8</p>
+          <h2 id="team-title">Meet the team</h2>
+          <p class="section-intro">Four students, one very patient valley.</p>
+        </div>
+        <div class="team-grid">
+          <article class="member reveal">
+            <span class="avatar" aria-hidden="true">H</span>
+            <h3>Hadi</h3>
+            <p>GDScript Developer</p>
+          </article>
+          <article class="member reveal">
+            <span class="avatar" aria-hidden="true">AA</span>
+            <h3>Ameer Abdo</h3>
+            <p>UI Designer</p>
+          </article>
+          <article class="member reveal">
+            <span class="avatar" aria-hidden="true">LH</span>
+            <h3>Leen Hasoun</h3>
+            <p>AI Engineer</p>
+          </article>
+          <article class="member reveal">
+            <span class="avatar" aria-hidden="true">QN</span>
+            <h3>Qusai Nazzal</h3>
+            <p>Network Engineer</p>
+          </article>
+        </div>
+        <p class="fine-print center">Team photos and individual contact links will be added here before final submission.</p>
+      </div>
+    </section>
+
+    <!-- ======================= DOWNLOAD ======================= -->
+    <section class="section" id="download" aria-labelledby="download-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Take the valley with you</p>
+          <h2 id="download-title">Download Heartverse</h2>
+          <p class="section-intro">Final Windows and macOS exports are being prepared for submission. The buttons below will go live the moment the release files are ready — no placeholder files, no broken links.</p>
+        </div>
+        <div class="download-grid">
+          <article class="download-card reveal">
+            <span class="os-badge" aria-hidden="true">WIN</span>
+            <h3>Windows</h3>
+            <p>For Windows 10/11 · single-player &amp; co-op hosting included.</p>
+            <button class="btn btn-primary download-btn" type="button" data-download="windows" aria-describedby="windowsStatus">Download for Windows</button>
+            <p class="download-status" id="windowsStatus" role="status">Coming soon — final export in preparation.</p>
+          </article>
+          <article class="download-card reveal">
+            <span class="os-badge" aria-hidden="true">MAC</span>
+            <h3>macOS</h3>
+            <p>For macOS · single-player &amp; co-op hosting included.</p>
+            <button class="btn btn-primary download-btn" type="button" data-download="macos" aria-describedby="macosStatus">Download for macOS</button>
+            <p class="download-status" id="macosStatus" role="status">Coming soon — final export in preparation.</p>
+          </article>
+        </div>
+        <p class="fine-print center">Heads-up: the AI model is not bundled with either download. Oliver downloads it once on your first conversation (~484 MB, needs internet that once), then runs fully offline — see the AI section above.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Heartverse — back to top">
+          <span class="brand-mark" aria-hidden="true">H</span>
+          <span class="brand-name">Heartverse</span>
+        </a>
+        <p>A cozy AI farming adventure by Group 8 — built in Godot with GDScript, NobodyWho local inference, and a lot of tea.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#gameplay">Gameplay demo</a></li>
+          <li><a href="#ai">AI &amp; Oliver</a></li>
+          <li><a href="#challenges">Challenges</a></li>
+          <li><a href="#download">Download</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h3>Project</h3>
+        <ul>
+          <li><a href="https://github.com/hadi-hajali/Ai" target="_blank" rel="noopener">Shared GitHub repository</a></li>
+          <li>Course information — coming soon</li>
+          <li>Team contacts — coming soon</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Team</h3>
+        <ul>
+          <li>Hadi — GDScript Developer</li>
+          <li>Ameer Abdo — UI Designer</li>
+          <li>Leen Hasoun — AI Engineer</li>
+          <li>Qusai Nazzal — Network Engineer</li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© <span id="year">2026</span> Heartverse · Group 8. A student project. Stardew Valley is a design reference only — no proprietary assets are used.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
