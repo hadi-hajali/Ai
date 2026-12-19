@@ -13,9 +13,12 @@ cd website && python3 -m http.server 8000
 # then visit http://localhost:8000
 ```
 
-To publish with GitHub Pages, set the Pages source to this `website/`
-folder (Settings → Pages → deploy from branch → `/website`), or serve the
-repository root and link to `website/`.
+To publish publicly, GitHub Pages must be enabled for this repository
+(Settings → Pages). Note: classic "deploy from a branch" only offers the
+repository root or `/docs`, so publish this folder either with the
+GitHub Actions static-HTML workflow (upload the `website/` folder as the
+Pages artifact) or by copying it to `docs/`. Serving the repository root
+also works for a plain `…/Ai/website/` URL.
 
 ## Going live: downloads & video (no redesign needed)
 
