@@ -29,10 +29,10 @@ All release integration points are centralized at the top of `js/main.js`
   the download buttons and status text activate automatically. Until
   then they render honest "Coming soon" states and never link anywhere.
 - Gameplay video: a native `<video controls>` player in `index.html`
-  pointing at `assets/video/heartverse-gameplay.mp4` (7 MB web transcode
-  of the team's 2:06 recording `Screen Recording 2026-12-22 040529.mp4`;
-  the 139 MB original stays out of git). Poster frame:
-  `assets/img/video-poster.jpg`.
+  pointing at `assets/video/heartverse-gameplay.mp4` (19 MB, native
+  1918×1080, H.264 CRF 21 re-encode of the team's 2:06 recording
+  `Screen Recording 2026-12-22 040529.mp4`; the 139 MB original stays
+  out of git). Poster frame: `assets/img/video-poster.jpg`.
 
 ## Media provenance
 

@@ -58,7 +58,7 @@
           <ul class="hero-facts" aria-label="Game facts">
             <li><strong>4</strong> seasons · 28 days each</li>
             <li><strong>2-player</strong> co-op farm</li>
-            <li><strong>Local AI</strong> neighbour, fully offline</li>
+            <li><strong>Local AI</strong> neighbour · offline after setup</li>
           </ul>
         </div>
         <figure class="hero-art">
@@ -152,12 +152,12 @@
 
         <div class="video-layout reveal">
           <figure class="video-card">
-            <video controls preload="metadata" width="1280" height="720"
+            <video controls preload="metadata" width="1918" height="1078"
                    poster="assets/img/video-poster.jpg"
                    aria-label="Heartverse gameplay demonstration, 2 minutes 6 seconds">
               <source src="assets/video/heartverse-gameplay.mp4" type="video/mp4">
               Your browser doesn't support HTML5 video.
-              <a href="assets/video/heartverse-gameplay.mp4">Download the gameplay demo (MP4, 7 MB)</a>.
+              <a href="assets/video/heartverse-gameplay.mp4">Download the gameplay demo (MP4, 19 MB)</a>.
             </video>
             <span class="video-badge" aria-hidden="true">2:06 gameplay demo</span>
           </figure>
@@ -168,7 +168,7 @@
             <li><span>~1:55</span> Pause menu, saving &amp; settings</li>
           </ol>
         </div>
-        <p class="fine-print">Recorded from the current build (Day 3 farm, 100g start). The web copy above is transcoded to 720p for fast loading; the full-quality original (139 MB, 1080p) is preserved by the team.</p>
+        <p class="fine-print">Recorded from the current build (Day 3 farm, 100g start). The web copy above is re-encoded at the original 1080p resolution (19 MB); the full-quality original (139 MB) is preserved by the team.</p>
       </div>
     </section>
 
@@ -180,13 +180,21 @@
           <h2 id="screenshots-title">Golden-hour moments</h2>
         </div>
         <div class="gallery">
-          <figure class="reveal"><img src="assets/img/oliver-indicator.png" width="1280" height="720" loading="lazy" alt="Speech bubble with three dots above Farmer Oliver while the player stands beside him."><figcaption>Oliver is available to talk</figcaption></figure>
-          <figure class="reveal"><img src="assets/img/inventory.png" width="1280" height="720" loading="lazy" alt="Inventory screen with tools and seeds in a grid and item details below."><figcaption>Inventory &amp; item details</figcaption></figure>
-          <figure class="reveal"><img src="assets/img/shop.png" width="1280" height="720" loading="lazy" alt="Shop screen with buy and sell columns, quantities and prices."><figcaption>Buy seeds, sell produce</figcaption></figure>
-          <figure class="reveal"><img src="assets/img/crafting.png" width="1280" height="720" loading="lazy" alt="Crafting menu listing recipes with ingredient counts."><figcaption>Crafting at the workbench</figcaption></figure>
-          <figure class="reveal"><img src="assets/img/day-summary.png" width="1280" height="720" loading="lazy" alt="Day summary screen showing crops harvested and money earned."><figcaption>The end-of-day summary</figcaption></figure>
-          <figure class="reveal"><img src="assets/img/settings.png" width="1280" height="720" loading="lazy" alt="Settings screen with display mode, audio sliders and accessibility options."><figcaption>Display, audio &amp; accessibility</figcaption></figure>
+          <figure class="reveal"><button class="gallery-btn" type="button" data-full="assets/img/oliver-indicator.png" data-caption="Oliver is available to talk — speech bubble overhead, [E] prompt below." aria-label="Enlarge screenshot: Oliver is available to talk"><img src="assets/img/oliver-indicator.png" width="1280" height="720" loading="lazy" alt="Speech bubble with three dots above Farmer Oliver while the player stands beside him."></button><figcaption>Oliver is available to talk</figcaption></figure>
+          <figure class="reveal"><button class="gallery-btn" type="button" data-full="assets/img/inventory.png" data-caption="Inventory &amp; item details — grid, selected item and description." aria-label="Enlarge screenshot: Inventory and item details"><img src="assets/img/inventory.png" width="1280" height="720" loading="lazy" alt="Inventory screen with tools and seeds in a grid and item details below."></button><figcaption>Inventory &amp; item details</figcaption></figure>
+          <figure class="reveal"><button class="gallery-btn" type="button" data-full="assets/img/shop.png" data-caption="Buy seeds, sell produce — two-column shop with prices and quantities." aria-label="Enlarge screenshot: Shop buy and sell columns"><img src="assets/img/shop.png" width="1280" height="720" loading="lazy" alt="Shop screen with buy and sell columns, quantities and prices."></button><figcaption>Buy seeds, sell produce</figcaption></figure>
+          <figure class="reveal"><button class="gallery-btn" type="button" data-full="assets/img/crafting.png" data-caption="Crafting at the workbench — recipes with ingredient counts." aria-label="Enlarge screenshot: Crafting recipes"><img src="assets/img/crafting.png" width="1280" height="720" loading="lazy" alt="Crafting menu listing recipes with ingredient counts."></button><figcaption>Crafting at the workbench</figcaption></figure>
+          <figure class="reveal"><button class="gallery-btn" type="button" data-full="assets/img/day-summary.png" data-caption="The end-of-day summary — harvests and earnings before sleep." aria-label="Enlarge screenshot: Day summary"><img src="assets/img/day-summary.png" width="1280" height="720" loading="lazy" alt="Day summary screen showing crops harvested and money earned."></button><figcaption>The end-of-day summary</figcaption></figure>
+          <figure class="reveal"><button class="gallery-btn" type="button" data-full="assets/img/settings.png" data-caption="Display, audio &amp; accessibility — settings screen with sliders and text-size options." aria-label="Enlarge screenshot: Settings screen"><img src="assets/img/settings.png" width="1280" height="720" loading="lazy" alt="Settings screen with display mode, audio sliders and accessibility options."></button><figcaption>Display, audio &amp; accessibility</figcaption></figure>
         </div>
+        <p class="fine-print center">Click any screenshot to enlarge it.</p>
+        <dialog class="lightbox" id="lightbox" aria-labelledby="lightboxCaption">
+          <figure class="lightbox-figure">
+            <img class="lightbox-img" id="lightboxImg" src="" alt="">
+            <figcaption id="lightboxCaption"></figcaption>
+          </figure>
+          <button class="btn btn-primary lightbox-close" id="lightboxClose" type="button">Close</button>
+        </dialog>
       </div>
     </section>
 
@@ -236,22 +244,23 @@
           <p class="eyebrow">What we had to solve</p>
           <h2 id="challenges-title">Challenges &amp; solutions</h2>
           <p class="section-intro">The hard problems were mostly invisible — which is exactly how they should stay.</p>
+          <div class="divider-dots" aria-hidden="true"></div>
         </div>
         <div class="challenge-list">
           <article class="challenge reveal">
             <h3>Two players, one farm, no cheating the simulation</h3>
-            <p><strong>Challenge:</strong> In co-op, crops, time, hens and money must match on both screens — yet the joining player can't run the simulation.</p>
-            <p><strong>Solution:</strong> The host is authoritative for farming, animals, economy and dialogue. Clients send validated requests (buy, craft, pet, talk) over RPC and mirror replicated state; starting tools are guaranteed on join. An automated two-process playthrough (host and client) verifies the whole loop end to end.</p>
+            <p><strong>Challenge:</strong> Crops, time, hens and money must match on both screens — yet the joining player can't run the simulation.</p>
+            <p><strong>Solution:</strong> The host is authoritative for farming, animals, economy and dialogue. Clients send validated requests (buy, craft, pet, talk) over RPC and mirror replicated state, with starting tools guaranteed on join — verified by an automated two-process playthrough.</p>
           </article>
           <article class="challenge reveal">
             <h3>Saves that survive co-op, updates and mistakes</h3>
             <p><strong>Challenge:</strong> Single-player and multiplayer farms need different rules, menus need previews without loading a game, and a damaged file shouldn't crash the menu.</p>
-            <p><strong>Solution:</strong> Versioned save envelopes per mode, a small metadata sidecar for instant slot previews (day, money, timestamp), corrupt-slot detection with a clear delete path, and the legacy save kept intact alongside three slots.</p>
+            <p><strong>Solution:</strong> Versioned save envelopes per mode, a metadata sidecar for instant slot previews (day, money, timestamp), corrupt-slot detection with a clear delete path, and the legacy save kept alongside three slots.</p>
           </article>
           <article class="challenge reveal">
             <h3>A local LLM that never blocks play</h3>
-            <p><strong>Challenge:</strong> A 0.6B model is far too large to ship in a student game download, loads slowly, and mustn't stall a conversation — or require the joining co-op player to install it.</p>
-            <p><strong>Solution:</strong> Lazy download-once caching with watchdog timeouts and retry cooldowns; a deterministic canned responder covers every loading/failure path; in co-op only the host generates replies. Oliver is always talkable, model or not.</p>
+            <p><strong>Challenge:</strong> A 0.6B model is too large to ship in a student download, loads slowly, and mustn't stall a conversation — or require the joining co-op player to install it.</p>
+            <p><strong>Solution:</strong> Lazy download-once caching with timeouts and retry cooldowns; a canned responder covers every loading/failure path; in co-op only the host generates. Oliver is always talkable, model or not.</p>
           </article>
           <article class="challenge reveal">
             <h3>Godot import churn breaking builds</h3>
@@ -260,8 +269,8 @@
           </article>
           <article class="challenge reveal">
             <h3>Interlocking systems, one screen at a time</h3>
-            <p><strong>Challenge:</strong> Inventory, shop, crafting, quests, dialogue, pause and day-end all compete for input, focus and the player character — bugs hide in moments like "open the shop while talking to Oliver".</p>
-            <p><strong>Solution:</strong> Strict modal exclusivity and a single input-ownership model, covered by headless automated suites that drive the real input dispatch paths (110-check single-player suite, save suite, and the two-process multiplayer playthrough) before changes merge.</p>
+            <p><strong>Challenge:</strong> Inventory, shop, crafting, quests, dialogue, pause and day-end all compete for input, focus and the player character.</p>
+            <p><strong>Solution:</strong> Strict modal exclusivity and one input-ownership model, covered by headless suites driving the real input paths (110-check single-player suite, save suite, two-process playthrough) before changes merge.</p>
           </article>
         </div>
       </div>
@@ -307,7 +316,7 @@
         <div class="section-head reveal">
           <p class="eyebrow">Take the valley with you</p>
           <h2 id="download-title">Download Heartverse</h2>
-          <p class="section-intro">Final Windows and macOS exports are being prepared for submission. The buttons below will go live the moment the release files are ready — no placeholder files, no broken links.</p>
+          <p class="section-intro">The Windows and macOS builds are finished and awaiting publication. The buttons below will go live the moment the release packages are uploaded — no placeholder files, no broken links.</p>
         </div>
         <div class="download-grid">
           <article class="download-card reveal">
@@ -315,14 +324,14 @@
             <h3>Windows</h3>
             <p>For Windows 10/11 · single-player &amp; co-op hosting included.</p>
             <button class="btn btn-primary download-btn" type="button" data-download="windows" aria-describedby="windowsStatus">Download for Windows</button>
-            <p class="download-status" id="windowsStatus" role="status">Coming soon — final export in preparation.</p>
+            <p class="download-status" id="windowsStatus" role="status">Built and awaiting publication — download link coming soon.</p>
           </article>
           <article class="download-card reveal">
             <span class="os-badge" aria-hidden="true">MAC</span>
             <h3>macOS</h3>
             <p>For macOS · single-player &amp; co-op hosting included.</p>
             <button class="btn btn-primary download-btn" type="button" data-download="macos" aria-describedby="macosStatus">Download for macOS</button>
-            <p class="download-status" id="macosStatus" role="status">Coming soon — final export in preparation.</p>
+            <p class="download-status" id="macosStatus" role="status">Built and awaiting publication — download link coming soon.</p>
           </article>
         </div>
         <p class="fine-print center">Heads-up: the AI model is not bundled with either download. Oliver downloads it once on your first conversation (~484 MB, needs internet that once), then runs fully offline — see the AI section above.</p>

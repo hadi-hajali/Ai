@@ -11,8 +11,9 @@
  * (The gameplay demo is a local file referenced directly in the HTML:
  *  assets/video/heartverse-gameplay.mp4, poster in assets/img/.)
  *
- * Until then the download buttons and video play button stay in their
- * honest "coming soon" states instead of linking anywhere wrong.
+ * Until then the download buttons stay in their honest
+ * "built, awaiting publication" states instead of linking anywhere wrong.
+ * (The gameplay video is a local file embedded directly in the HTML.)
  */
 const SITE_CONFIG = {
   windowsDownloadUrl: "",
@@ -71,12 +72,34 @@ const SITE_CONFIG = {
       btn.setAttribute("aria-disabled", "true");
       btn.addEventListener("click", function () {
         if (status) {
-          status.textContent = "Coming soon — the final " + (platform === "windows" ? "Windows" : "macOS") +
-            " export is in preparation for submission. Check back soon!";
+          status.textContent = "Built and awaiting publication — the " + (platform === "windows" ? "Windows" : "macOS") +
+            " download link will appear here once the release package is uploaded.";
         }
       });
     }
   });
+
+  /* ---------- Gallery lightbox (native <dialog>: Esc + focus handling built in) ---------- */
+  var lightbox = document.getElementById("lightbox");
+  var lightboxImg = document.getElementById("lightboxImg");
+  var lightboxCaption = document.getElementById("lightboxCaption");
+  var lightboxClose = document.getElementById("lightboxClose");
+  if (lightbox && lightboxImg && typeof lightbox.showModal === "function") {
+    document.querySelectorAll(".gallery-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        lightboxImg.src = btn.getAttribute("data-full") || "";
+        lightboxImg.alt = btn.querySelector("img") ? btn.querySelector("img").alt : "";
+        lightboxCaption.textContent = btn.getAttribute("data-caption") || "";
+        lightbox.showModal();
+      });
+    });
+    if (lightboxClose) {
+      lightboxClose.addEventListener("click", function () { lightbox.close(); });
+    }
+    lightbox.addEventListener("click", function (event) {
+      if (event.target === lightbox) lightbox.close();
+    });
+  }
 
   /* ---------- Reveal on scroll (progressive enhancement) ---------- */
   var revealEls = document.querySelectorAll(".reveal");
