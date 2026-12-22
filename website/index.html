@@ -335,23 +335,7 @@
             <p class="download-status" id="macosStatus" role="status">v1.0.0 ready to download.</p>
           </article>
         </div>
-        <div class="checksum-box reveal">
-          <h3>Verify your download (SHA-256)</h3>
-          <div class="checksum-row">
-            <span class="checksum-name">Heartverse-Windows.zip</span>
-            <code class="checksum-hash" id="hashWindows">3709fc192ce388ba1cb26cc0ea61e8bd64f25c6ec4e106a2f4d2293e0026e183</code>
-            <button class="btn btn-ghost checksum-copy" type="button" data-copy="hashWindows" data-status="copyWindowsStatus">Copy</button>
-            <span class="sr-only" id="copyWindowsStatus" role="status"></span>
-          </div>
-          <div class="checksum-row">
-            <span class="checksum-name">Heartverse-macOS.tar.gz</span>
-            <code class="checksum-hash" id="hashMacos">b6b83cd307035cb3efb42b3e00513405e035c5a4264899353988cbeae54abcef</code>
-            <button class="btn btn-ghost checksum-copy" type="button" data-copy="hashMacos" data-status="copyMacosStatus">Copy</button>
-            <span class="sr-only" id="copyMacosStatus" role="status"></span>
-          </div>
-          <p class="fine-print">Compare with <code>Get-FileHash .\Heartverse-Windows.zip -Algorithm SHA256</code> (Windows PowerShell) or <code>shasum -a 256 Heartverse-macOS.tar.gz</code> (macOS Terminal). Both packages are published as assets on the <a href="https://github.com/Qusai-Nazzal/Farm-game-group-8-/releases/tag/v1.0.0" target="_blank" rel="noopener">Heartverse v1.0.0 GitHub Release</a>.</p>
-          <p class="fine-print">The macOS package was built and inspected by the team; runtime and AI behaviour on Mac hardware has not been tested yet — please report issues via the release page.</p>
-        </div>
+        <p class="fine-print center">The macOS package was built and inspected by the team; runtime and AI behaviour on Mac hardware has not been tested yet — please report issues via the release page.</p>
         <p class="fine-print center">Heads-up: the AI model is not bundled with either download. Oliver downloads it once on your first conversation (~484 MB, needs internet that once), then runs fully offline — see the AI section above.</p>
       </div>
     </section>

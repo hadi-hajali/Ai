@@ -79,40 +79,6 @@ const SITE_CONFIG = {
     }
   });
 
-  /* ---------- Checksum copy buttons ---------- */
-  document.querySelectorAll("[data-copy]").forEach(function (copyBtn) {
-    copyBtn.addEventListener("click", function () {
-      var source = document.getElementById(copyBtn.getAttribute("data-copy"));
-      var statusEl = document.getElementById(copyBtn.getAttribute("data-status") || "");
-      var text = source ? source.textContent.trim() : "";
-      var done = function () {
-        var original = "Copy";
-        copyBtn.textContent = "Copied ✓";
-        if (statusEl) statusEl.textContent = "Checksum copied to clipboard.";
-        setTimeout(function () { copyBtn.textContent = original; }, 1800);
-      };
-      var fallback = function () {
-        var ta = document.createElement("textarea");
-        ta.value = text;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "absolute";
-        ta.style.left = "-9999px";
-        document.body.appendChild(ta);
-        ta.select();
-        var ok = false;
-        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
-        ta.remove();
-        if (ok) done();
-        else if (statusEl) statusEl.textContent = "Copy failed — select the checksum text and copy it manually.";
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, fallback);
-      } else {
-        fallback();
-      }
-    });
-  });
-
   /* ---------- Gallery lightbox (native <dialog>: Esc + focus handling built in) ---------- */
   var lightbox = document.getElementById("lightbox");
   var lightboxImg = document.getElementById("lightboxImg");
