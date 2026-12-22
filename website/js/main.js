@@ -1,23 +1,15 @@
 /*
  * Heartverse landing page behaviour.
  *
- * RELEASE INTEGRATION POINT — when the final exports and hosted demo
- * video are ready, paste the real URLs below and reload. No HTML or
- * CSS changes are needed:
- *
- *   windowsDownloadUrl: "https://…/Heartverse-Windows.zip"
- *   macDownloadUrl:     "https://…/Heartverse-macOS.zip"
- *
- * (The gameplay demo is a local file referenced directly in the HTML:
- *  assets/video/heartverse-gameplay.mp4, poster in assets/img/.)
- *
- * Until then the download buttons stay in their honest
- * "built, awaiting publication" states instead of linking anywhere wrong.
- * (The gameplay video is a local file embedded directly in the HTML.)
+ * Downloads point at the stable GitHub Release "latest" URLs for
+ * Heartverse v1.0.0, so future releases replace the assets in place
+ * without website changes (as long as the filenames stay the same).
+ * The gameplay demo is a local file referenced directly in the HTML:
+ * assets/video/heartverse-gameplay.mp4, poster in assets/img/.
  */
 const SITE_CONFIG = {
-  windowsDownloadUrl: "",
-  macDownloadUrl: "",
+  windowsDownloadUrl: "https://github.com/Qusai-Nazzal/Farm-game-group-8-/releases/latest/download/Heartverse-Windows.zip",
+  macDownloadUrl: "https://github.com/Qusai-Nazzal/Farm-game-group-8-/releases/latest/download/Heartverse-macOS.tar.gz",
 };
 
 (function () {
@@ -51,22 +43,30 @@ const SITE_CONFIG = {
     });
   }
 
-  /* ---------- Downloads (config-driven) ---------- */
+  /* ---------- Downloads (config-driven; upgraded to real anchors when a URL is set) ---------- */
   var downloadUrls = { windows: SITE_CONFIG.windowsDownloadUrl, macos: SITE_CONFIG.macDownloadUrl };
+  var downloadDetails = {
+    windows: "v1.0.0 ready — ZIP · 80.4 MB",
+    macos: "v1.0.0 ready — TAR.GZ · 128 MB",
+  };
   document.querySelectorAll("[data-download]").forEach(function (btn) {
     var platform = btn.getAttribute("data-download");
     var status = document.getElementById(btn.getAttribute("aria-describedby"));
     var url = downloadUrls[platform] || "";
     if (url) {
-      btn.classList.remove("is-disabled");
-      btn.addEventListener("click", function () {
-        window.open(url, "_blank", "noopener");
-      });
+      var link = document.createElement("a");
+      link.href = url;
+      link.className = btn.className.replace(/\bis-disabled\b/g, "").trim();
+      link.setAttribute("data-download", platform);
+      if (btn.getAttribute("aria-describedby")) {
+        link.setAttribute("aria-describedby", btn.getAttribute("aria-describedby"));
+      }
+      link.textContent = btn.textContent;
+      btn.replaceWith(link);
       if (status) {
-        status.textContent = "Ready to download.";
+        status.textContent = downloadDetails[platform] || "Ready to download.";
         status.classList.add("is-live");
       }
-      btn.textContent = platform === "windows" ? "Download for Windows" : "Download for macOS";
     } else {
       btn.classList.add("is-disabled");
       btn.setAttribute("aria-disabled", "true");
@@ -77,6 +77,40 @@ const SITE_CONFIG = {
         }
       });
     }
+  });
+
+  /* ---------- Checksum copy buttons ---------- */
+  document.querySelectorAll("[data-copy]").forEach(function (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      var source = document.getElementById(copyBtn.getAttribute("data-copy"));
+      var statusEl = document.getElementById(copyBtn.getAttribute("data-status") || "");
+      var text = source ? source.textContent.trim() : "";
+      var done = function () {
+        var original = "Copy";
+        copyBtn.textContent = "Copied ✓";
+        if (statusEl) statusEl.textContent = "Checksum copied to clipboard.";
+        setTimeout(function () { copyBtn.textContent = original; }, 1800);
+      };
+      var fallback = function () {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "absolute";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        ta.remove();
+        if (ok) done();
+        else if (statusEl) statusEl.textContent = "Copy failed — select the checksum text and copy it manually.";
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+    });
   });
 
   /* ---------- Gallery lightbox (native <dialog>: Esc + focus handling built in) ---------- */

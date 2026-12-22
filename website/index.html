@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Heartverse — a cozy pixel-art farming game with two-player co-op and Farmer Oliver, a local AI neighbour who remembers you.">
+  <meta name="description" content="Heartverse — a cozy pixel-art farming game.">
   <title>Heartverse — A Cozy AI Farming Adventure</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -316,23 +316,41 @@
         <div class="section-head reveal">
           <p class="eyebrow">Take the valley with you</p>
           <h2 id="download-title">Download Heartverse</h2>
-          <p class="section-intro">The Windows and macOS builds are finished and awaiting publication. The buttons below will go live the moment the release packages are uploaded — no placeholder files, no broken links.</p>
+          <p class="section-intro">Heartverse <strong>v1.0.0</strong> is published — the Windows and macOS packages below are the official GitHub Release assets for this release.</p>
         </div>
         <div class="download-grid">
           <article class="download-card reveal">
             <span class="os-badge" aria-hidden="true">WIN</span>
             <h3>Windows</h3>
-            <p>For Windows 10/11 · single-player &amp; co-op hosting included.</p>
+            <p>For Windows 10/11 · ZIP · 80.4 MB<br>Single-player &amp; co-op hosting included.</p>
             <button class="btn btn-primary download-btn" type="button" data-download="windows" aria-describedby="windowsStatus">Download for Windows</button>
-            <p class="download-status" id="windowsStatus" role="status">Built and awaiting publication — download link coming soon.</p>
+            <p class="download-status" id="windowsStatus" role="status">v1.0.0 ready to download.</p>
           </article>
           <article class="download-card reveal">
             <span class="os-badge" aria-hidden="true">MAC</span>
             <h3>macOS</h3>
-            <p>For macOS · single-player &amp; co-op hosting included.</p>
+            <p>For macOS · TAR.GZ · 128 MB<br>Single-player &amp; co-op hosting included.</p>
             <button class="btn btn-primary download-btn" type="button" data-download="macos" aria-describedby="macosStatus">Download for macOS</button>
-            <p class="download-status" id="macosStatus" role="status">Built and awaiting publication — download link coming soon.</p>
+            <p class="download-note">Unsigned build: on first launch, right-click <strong>Heartverse.app</strong> → <strong>Open</strong> to bypass Gatekeeper.</p>
+            <p class="download-status" id="macosStatus" role="status">v1.0.0 ready to download.</p>
           </article>
+        </div>
+        <div class="checksum-box reveal">
+          <h3>Verify your download (SHA-256)</h3>
+          <div class="checksum-row">
+            <span class="checksum-name">Heartverse-Windows.zip</span>
+            <code class="checksum-hash" id="hashWindows">3709fc192ce388ba1cb26cc0ea61e8bd64f25c6ec4e106a2f4d2293e0026e183</code>
+            <button class="btn btn-ghost checksum-copy" type="button" data-copy="hashWindows" data-status="copyWindowsStatus">Copy</button>
+            <span class="sr-only" id="copyWindowsStatus" role="status"></span>
+          </div>
+          <div class="checksum-row">
+            <span class="checksum-name">Heartverse-macOS.tar.gz</span>
+            <code class="checksum-hash" id="hashMacos">b6b83cd307035cb3efb42b3e00513405e035c5a4264899353988cbeae54abcef</code>
+            <button class="btn btn-ghost checksum-copy" type="button" data-copy="hashMacos" data-status="copyMacosStatus">Copy</button>
+            <span class="sr-only" id="copyMacosStatus" role="status"></span>
+          </div>
+          <p class="fine-print">Compare with <code>Get-FileHash .\Heartverse-Windows.zip -Algorithm SHA256</code> (Windows PowerShell) or <code>shasum -a 256 Heartverse-macOS.tar.gz</code> (macOS Terminal). Both packages are published as assets on the <a href="https://github.com/Qusai-Nazzal/Farm-game-group-8-/releases/tag/v1.0.0" target="_blank" rel="noopener">Heartverse v1.0.0 GitHub Release</a>.</p>
+          <p class="fine-print">The macOS package was built and inspected by the team; runtime and AI behaviour on Mac hardware has not been tested yet — please report issues via the release page.</p>
         </div>
         <p class="fine-print center">Heads-up: the AI model is not bundled with either download. Oliver downloads it once on your first conversation (~484 MB, needs internet that once), then runs fully offline — see the AI section above.</p>
       </div>

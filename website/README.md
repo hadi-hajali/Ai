@@ -25,9 +25,12 @@ also works for a plain `…/Ai/website/` URL.
 All release integration points are centralized at the top of `js/main.js`
 (`SITE_CONFIG`):
 
-- `windowsDownloadUrl` / `macDownloadUrl` — paste the final export URLs;
-  the download buttons and status text activate automatically. Until
-  then they render honest "Coming soon" states and never link anywhere.
+- `windowsDownloadUrl` / `macDownloadUrl` — currently the stable
+  `releases/latest/download/…` URLs for Heartverse v1.0.0 on the game
+  repository. The buttons upgrade to real download links automatically;
+  future releases only need to replace the release assets (same
+  filenames). SHA-256 checksums shown on the page must be updated to
+  match any new release assets.
 - Gameplay video: a native `<video controls>` player in `index.html`
   pointing at `assets/video/heartverse-gameplay.mp4` (19 MB, native
   1918×1080, H.264 CRF 21 re-encode of the team's 2:06 recording
