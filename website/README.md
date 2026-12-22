@@ -28,10 +28,11 @@ All release integration points are centralized at the top of `js/main.js`
 - `windowsDownloadUrl` / `macDownloadUrl` — paste the final export URLs;
   the download buttons and status text activate automatically. Until
   then they render honest "Coming soon" states and never link anywhere.
-- `videoUrl` — paste a hosted, web-friendly MP4 (the team's 6:06
-  recording, `Screen Recording 2026-12-17 155925.mp4`, should be trimmed
-  and transcoded before hosting; do not commit the raw 386 MB original).
-  The poster/facade is replaced by a real `<video controls>` player.
+- Gameplay video: a native `<video controls>` player in `index.html`
+  pointing at `assets/video/heartverse-gameplay.mp4` (7 MB web transcode
+  of the team's 2:06 recording `Screen Recording 2026-12-22 040529.mp4`;
+  the 139 MB original stays out of git). Poster frame:
+  `assets/img/video-poster.jpg`.
 
 ## Media provenance
 
@@ -43,8 +44,8 @@ selection rationale and demo-video assessment). They were copied into
 ## Still to add before final submission
 
 - Final Windows/macOS export links (above).
-- Hosted gameplay video URL (above).
-- Short Oliver-indicator clip (approach → bubble → ask → bouncing dots →
-  reply); the existing demo predates the indicator.
+- Short Oliver-indicator close-up clip (approach → bubble → ask → bouncing
+  dots → reply) — the integrated demo shows the conversation but not a
+  clear bubble close-up.
 - Two-player co-op gameplay capture.
 - Team photos / contact links and course information (footer placeholders).

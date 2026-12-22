@@ -7,7 +7,9 @@
  *
  *   windowsDownloadUrl: "https://…/Heartverse-Windows.zip"
  *   macDownloadUrl:     "https://…/Heartverse-macOS.zip"
- *   videoUrl:           "https://…/heartverse-demo.mp4"   (web-friendly MP4)
+ *
+ * (The gameplay demo is a local file referenced directly in the HTML:
+ *  assets/video/heartverse-gameplay.mp4, poster in assets/img/.)
  *
  * Until then the download buttons and video play button stay in their
  * honest "coming soon" states instead of linking anywhere wrong.
@@ -15,8 +17,6 @@
 const SITE_CONFIG = {
   windowsDownloadUrl: "",
   macDownloadUrl: "",
-  videoUrl: "",
-  videoPosterDateNote: "Hosted streaming is being prepared for final submission — the full recording is preserved by the team. Chapters:",
 };
 
 (function () {
@@ -77,36 +77,6 @@ const SITE_CONFIG = {
       });
     }
   });
-
-  /* ---------- Gameplay video facade ---------- */
-  var playBtn = document.getElementById("videoPlay");
-  var videoCard = document.getElementById("videoCard");
-  var videoStatus = document.getElementById("videoStatus");
-  if (playBtn && videoCard) {
-    if (SITE_CONFIG.videoUrl) {
-      playBtn.addEventListener("click", function () {
-        var video = document.createElement("video");
-        video.src = SITE_CONFIG.videoUrl;
-        video.controls = true;
-        video.autoplay = true;
-        video.playsInline = true;
-        video.setAttribute("aria-label", "Heartverse gameplay demonstration video");
-        videoCard.querySelectorAll("img, .video-badge, .video-play, .video-status").forEach(function (el) {
-          el.remove();
-        });
-        videoCard.prepend(video);
-        video.focus();
-      });
-    } else {
-      playBtn.addEventListener("click", function () {
-        if (videoStatus) {
-          videoStatus.textContent = "The hosted demo is being prepared for final submission. " +
-            "The full 6-minute recording (menu, Oliver conversation, farming, multiplayer, Day 3) " +
-            "is preserved by the team — chapter guide on the right.";
-        }
-      });
-    }
-  }
 
   /* ---------- Reveal on scroll (progressive enhancement) ---------- */
   var revealEls = document.querySelectorAll(".reveal");
