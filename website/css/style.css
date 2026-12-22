@@ -148,8 +148,9 @@ img { max-width: 100%; height: auto; display: block; }
   box-shadow: 4px 4px 0 rgba(81, 50, 31, 0.25);
 }
 .caption-chip img {
-  width: 132px; height: 74px; object-fit: cover; object-position: center 62%;
+  width: 132px; height: 74px; object-fit: cover; object-position: center;
   border: 2px solid var(--ink); border-radius: 10px;
+  image-rendering: pixelated;
 }
 
 /* ---------- Buttons ---------- */
