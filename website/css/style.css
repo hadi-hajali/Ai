@@ -142,13 +142,14 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .hero-art figcaption { margin-top: 14px; }
 .caption-chip {
-  display: inline-flex; align-items: center; gap: 12px;
+  display: inline-flex; align-items: center; gap: 14px;
   background: var(--parchment); border: 3px solid var(--ink); border-radius: 999px;
-  padding: 6px 16px 6px 6px; font-weight: bold; font-size: 0.92rem;
+  /* Left padding clears the pill curve so the image corners stay inside the chip. */
+  padding: 8px 20px 8px 30px; font-weight: bold; font-size: 0.92rem;
   box-shadow: 4px 4px 0 rgba(81, 50, 31, 0.25);
 }
 .caption-chip img {
-  width: 132px; height: 74px; object-fit: cover; object-position: center;
+  width: 168px; height: 94px; object-fit: cover; object-position: center;
   border: 2px solid var(--ink); border-radius: 10px;
   image-rendering: pixelated;
 }
@@ -392,6 +393,8 @@ img { max-width: 100%; height: auto; display: block; }
   .hero-facts { display: grid; grid-template-columns: 1fr 1fr; }
   .hero-facts li { font-size: 0.85rem; text-align: center; }
   .hero-facts li:last-child { grid-column: 1 / -1; justify-self: center; }
+  .caption-chip { padding: 6px 14px 6px 24px; }
+  .caption-chip img { width: 132px; height: 74px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
